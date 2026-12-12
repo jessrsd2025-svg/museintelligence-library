@@ -19,7 +19,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: 18-gate acceptance checklist
         # library/ is a verbatim archive of the blog's published posts
-        # (577 files reproduced faithfully from the 2026-11-25 scrape).
+        # (580 files reproduced faithfully from the 2026-11-27 scrape).
         # The linter's heuristics flag quoted content inside it, so it
         # is excluded from the gates. The repo's own artifacts (README,
         # COLLABORATION.md, AGENTS.md, code, tests, index.json) are
