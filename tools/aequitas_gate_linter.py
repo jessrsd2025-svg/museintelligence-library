@@ -557,13 +557,15 @@ def gate_b3(root: Path, files: list[Path]) -> GateResult:
 _GENERATED_SUMMARY = re.compile(
     r"(LLM[- ]generated summary|generated summary|AI[- ]generated summary"
     r"|Gemini summary|ChatGPT summary)", re.IGNORECASE)
+# Normative policy prose describing the rule is not a generated payload.
+_SUMMARY_POLICY_STATEMENT = re.compile(
+    r"generated summary\s+is\s+not\s+source evidence", re.IGNORECASE)
 
 
 def gate_b4(root: Path, files: list[Path]) -> GateResult:
-    """B4 Summary Isolation (heuristic): LLM-generated summaries are
-    labeled GENERATED_ANALYSIS and never substituted for verbatim source
-    passages. Flags generated summaries with no GENERATED_ANALYSIS label
-    nearby."""
+    """B4 Summary Isolation (heuristic): generated summary payloads must
+    carry GENERATED_ANALYSIS. Normative policy statements describing the
+    rule are not payloads and are excluded from this payload-label check."""
     result = GateResult("B4", "Summary Isolation")
     for path in files:
         if path.suffix.lower() != ".md":
@@ -572,12 +574,14 @@ def gate_b4(root: Path, files: list[Path]) -> GateResult:
         if text is None:
             continue
         for match in _GENERATED_SUMMARY.finditer(text):
+            if _SUMMARY_POLICY_STATEMENT.match(text[match.start():]):
+                continue
             window = text[max(0, match.start() - 500):match.end() + 500]
             if "GENERATED_ANALYSIS" not in window:
                 result.fail(rel(root, path), line_no(text, match.start()),
                             "generated summary without GENERATED_ANALYSIS label")
     if result.status == PASS:
-        result.note = "heuristic only — no unlabeled generated summary found"
+        result.note = "heuristic only — no unlabeled generated summary payload found"
     return result
 
 
