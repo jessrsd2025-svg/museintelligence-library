@@ -75,11 +75,13 @@ python3 -m unittest discover -s tests -v
 
 ## Repo status
 
-- This is a new repo, **museintelligence-library** (confirmed
-  2026-11-25). It is built locally and not yet pushed; the push is
-  pending the GitHub connector authorization.
-- Companion app repo: https://github.com/jessrsd2025-svg/museintelligence-app
-  (public, created 2026-11-25).
+- **museintelligence-library** is published as a public GitHub
+  repository: https://github.com/jessrsd2025-svg/museintelligence-library
+- The companion app repository is public:
+  https://github.com/jessrsd2025-svg/museintelligence-app
+- The companion app's GitHub Actions workflow checks out this
+  repository as its governed corpus. Repository and CI status should
+  be read from the live GitHub pages, not inferred from this README.
 
 ## Limits
 
@@ -88,10 +90,11 @@ python3 -m unittest discover -s tests -v
 - **Read-only archive:** the library does not re-assert the posts'
   claims as fact. It does not cover the Neo4j migration (unbuilt)
   or PDF text extraction.
-- **Linter:** the full-repo linter run flags quoted content inside
-  `library/` (the posts' own words), so the gates workflow excludes
-  `library/`; the repo's own artifacts pass 16 passed, 0 failed,
-  and 2 manual. See AGENTS.md §16 for the exact counts.
+- **Linter:** the gates workflow excludes `library/` because
+  the posts are a faithful source archive and heuristic scans can
+  flag quoted source text. Gate outcomes are run-specific; consult
+  the latest GitHub Actions run for current counts. D2 and E3 require
+  human confirmation and are not discharged by a static scan.
 - **Compliance:** `MODEL_CONTEXT_PROTOCOL.md` states how models and
   agents access this library. Access is local (index +
   `readingroom` package); no Google API, MCP server, or Workspace
