@@ -141,7 +141,7 @@ forced disposition before the object is used downstream.
   A neutral relationship may be admitted only as a separate claim
   with its own admissible evidence and complete provenance.
   See the canonical approved amendment in the companion app:
-  https://github.com/jessrsd2025-svg/museintelligence-app/blob/main/governance/PC-001-amendment.md
+  https://github.com/jessrsd2025-svg/museintelligence-app/blob/a4e5300c05e57255c6d83cc0b9109f65b486cb73/governance/PC-001-amendment.md
 - Human sign-off must be explicit and auditable for epistemic
   status upgrades.
 - Quarantined material is not accepted evidence until reviewed.
