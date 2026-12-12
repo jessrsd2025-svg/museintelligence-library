@@ -120,7 +120,7 @@ forced disposition before the object is used downstream.
 | SIMILARITY_IS_NOT_CORROBORATION | Strip evidentiary weight; similarity may retrieve candidates, it is never corroboration. |
 | MARKET_SIGNAL_IS_NOT_EVENT_EVIDENCE | Tag SENTIMENT_ONLY; never event evidence; never authorizes a graph mutation. |
 | GENERATED_SUMMARY_IS_NOT_SOURCE_EVIDENCE | Reject verbatim attribution; label the material GENERATED_ANALYSIS and keep it separate from verbatim source passages. |
-| PROHIBITED_CAUSAL_RELATIONSHIP | Downgrade the edge to RELATED_TO; causal predicates are prohibited (see §8). |
+| PROHIBITED_CAUSAL_RELATIONSHIP | Reject and block the original prohibited predicate; preserve the original assertion and provenance in the audit record; quarantine for human review. Never downgrade or substitute RELATED_TO (PC-001 fail-closed amendment, approved 2026-11-28). |
 | SILENT_EPISTEMIC_UPGRADE | Block promotion and preserve unverified status; no automated transition to VERIFIED_FACT is permitted. |
 
 **Evidence rules:**
@@ -131,6 +131,17 @@ forced disposition before the object is used downstream.
   by itself.
 - Keep primary source text distinguishable from generated analysis.
 - Never infer causal authority from association.
+- **PC-001 fail-closed (Human-Approved Policy, 2026-11-28):**
+  reject and block CONTROLS, OWNS, FINANCES, and EXECUTES_C2 at
+  schema, validation, and graph-admission layers. Never transform
+  a rejected causal assertion into RELATED_TO or any other neutral
+  predicate. Preserve the original predicate, source references,
+  provenance, and rejection rationale in the immutable audit
+  record; route the assertion to quarantine and human review.
+  A neutral relationship may be admitted only as a separate claim
+  with its own admissible evidence and complete provenance.
+  See the canonical approved amendment in the companion app:
+  https://github.com/jessrsd2025-svg/museintelligence-app/blob/a4e5300c05e57255c6d83cc0b9109f65b486cb73/governance/PC-001-amendment.md
 - Human sign-off must be explicit and auditable for epistemic
   status upgrades.
 - Quarantined material is not accepted evidence until reviewed.
