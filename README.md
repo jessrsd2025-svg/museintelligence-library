@@ -1,10 +1,11 @@
 # MuseIntelligence Library
 
-A source-code library of the full public scrape of "jessrsd's Blog" —
-580 published posts (2023-12-22 to 2026-11-27) as individual markdown
-files, with a Python package to load, search, and check them. Every
-file carries its provenance: source_id, source_locator (the post
-URL), and retrieval_timestamp.
+A source-code library of the public scrape of "jessrsd's Blog" —
+currently committed as a 580-post snapshot (2023-12-22 to 2026-11-27)
+in individual Markdown files, with a Python package to load, search,
+and check them. This is a dated corpus snapshot, not a live feed; the
+next scrape/build refresh is pending. Every file carries provenance:
+source_id, source_locator (the post URL), and retrieval_timestamp.
 
 Companion open-source app repo: https://github.com/jessrsd2025-svg/museintelligence-app
 — the MuseIntelligence ICD203 reading-room and governance app
@@ -75,11 +76,29 @@ python3 -m unittest discover -s tests -v
 
 ## Repo status
 
-- This is a new repo, **museintelligence-library** (confirmed
-  2026-11-25). It is built locally and not yet pushed; the push is
-  pending the GitHub connector authorization.
+- **museintelligence-library** is a public GitHub repository.
 - Companion app repo: https://github.com/jessrsd2025-svg/museintelligence-app
-  (public, created 2026-11-25).
+  (public).
+
+## Data-entry and corpus refresh status — 2026-12-13
+
+The canonical corpus entry point in this repository is `tools/build_library.py`.
+It consumes the WordPress scrape Markdown file at
+`museintelligence-app/docs/wordpress-posts.md` by default and generates
+`library/` plus the root `index.json`. The repository does not use
+`corpus.json` or a root-level `build_corpus.py`; those names are not the
+current pipeline contract.
+
+**Refresh status: PENDING.** The committed corpus remains the 580-post
+snapshot scraped on 2026-11-27. No new scrape was run and the builder was
+not executed for this change. No corpus files or index entries were
+fabricated or changed. Refresh only after a new, provenance-preserving
+WordPress scrape is available; then run the documented builder, inspect
+its verification summary, and reconcile the resulting post count,
+date range, and retrieval timestamp before treating the snapshot as current.
+
+See [Corpus refresh status](docs/CORPUS_REFRESH_STATUS.md) for the
+entry-point contract and the outstanding refresh work.
 
 ## Limits
 
