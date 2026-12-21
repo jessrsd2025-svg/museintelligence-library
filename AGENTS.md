@@ -120,7 +120,7 @@ forced disposition before the object is used downstream.
 | SIMILARITY_IS_NOT_CORROBORATION | Strip evidentiary weight; similarity may retrieve candidates, it is never corroboration. |
 | MARKET_SIGNAL_IS_NOT_EVENT_EVIDENCE | Tag SENTIMENT_ONLY; never event evidence; never authorizes a graph mutation. |
 | GENERATED_SUMMARY_IS_NOT_SOURCE_EVIDENCE | Reject verbatim attribution; label the material GENERATED_ANALYSIS and keep it separate from verbatim source passages. |
-| PROHIBITED_CAUSAL_RELATIONSHIP | Downgrade the edge to RELATED_TO; causal predicates are prohibited (see §8). |
+| PROHIBITED_CAUSAL_RELATIONSHIP | Reject the prohibited predicate and quarantine the original claim; fail closed. Never downgrade to RELATED_TO to evade interdiction; no canonical edge is authorized (see §8). |
 | SILENT_EPISTEMIC_UPGRADE | Block promotion and preserve unverified status; no automated transition to VERIFIED_FACT is permitted. |
 
 **Evidence rules:**
